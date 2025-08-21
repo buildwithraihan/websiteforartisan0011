@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-            // Navigation tabs functionality
+            
             const homeTab = document.getElementById('home-tab');
             const dashboardTab = document.getElementById('dashboard-tab');
             const cartTab = document.getElementById('cart-tab');
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const dashboardContent = document.getElementById('dashboard');
             const cartContent = document.getElementById('cart');
             
-            // Show home content by default
+            
             showTab('home');
             
             homeTab.addEventListener('click', function(e) {
@@ -27,22 +27,22 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             
             function showTab(tabName) {
-                // Hide all tabs
+                
                 homeContent.classList.remove('active');
                 dashboardContent.classList.remove('active');
                 cartContent.classList.remove('active');
                 
-                // Show selected tab
+                
                 document.getElementById(tabName).classList.add('active');
                 
-                // Update active tab styling
+                
                 homeTab.classList.remove('active');
                 dashboardTab.classList.remove('active');
                 cartTab.classList.remove('active');
                 document.getElementById(tabName + '-tab').classList.add('active');
             }
             
-            // AI Description Generator
+            
             const generateBtn = document.getElementById('generate-btn');
             const productNameInput = document.getElementById('product-name');
             const productPriceInput = document.getElementById('product-price');
@@ -57,12 +57,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     return;
                 }
                 
-                // Simulate AI generation
+                
                 aiResult.textContent = `AI Generated: Beautiful handmade ${name}, crafted in India, available for ₹${price}. This exquisite piece showcases traditional craftsmanship with modern appeal. Each item is uniquely created by our skilled artisans, ensuring high quality and authentic design.`;
                 aiResult.style.display = 'block';
             });
             
-            // Shopping Cart Functionality
+            
             const addToCartButtons = document.querySelectorAll('.add-to-cart');
             const cartCount = document.getElementById('cart-count');
             const cartItemsContainer = document.getElementById('cart-items');
