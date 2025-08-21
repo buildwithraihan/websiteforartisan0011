@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Marketplace for Local Artisans</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="decorative-corner top-left"></div>
+        <div class="decorative-corner top-right"></div>
+        <h1>AI-Powered Marketplace for Local Artisans</h1>
+        <p>Celebrating Indian Craftsmanship with Technology</p>
+        <div class="decorative-corner bottom-left"></div>
+        <div class="decorative-corner bottom-right"></div>
+    </div>
+
+    <nav>
+        <a href="#" class="nav-item" id="home-tab">
+            <i class="fas fa-home"></i> Home
+        </a>
+        <a href="#" class="nav-item" id="dashboard-tab">
+            <i class="fas fa-paint-brush"></i> Artisan Dashboard
+        </a>
+        <a href="#" class="nav-item" id="cart-tab">
+            <i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">0</span>
+        </a>
+    </nav>
+
+    <div id="home" class="tab-content active">
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search handmade products...">
+            <i class="fas fa-search" style="margin-left: -35px; color: var(--accent-green);"></i>
+        </div>
+
+        <h2 class="section-title">Featured Artisan Products</h2>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/957f71c4-ef53-4ab1-a51e-9dec408f4516.png" alt="Traditional coir doormat with geometric patterns in natural colors" class="product-image">
+                <div class="product-details">
+                    <h3 class="product-name">Handcrafted Coir Mat</h3>
+                    <p class="product-price">₹899</p>
+                    <p class="product-location"><i class="fas fa-map-marker-alt"></i> Made in Alappuzha</p>
+                    <button class="btn add-to-cart" data-name="Handcrafted Coir Mat" data-price="899">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fb0a8822-4e70-438b-8ea3-5cc589e0fa2f.png" alt="Luxurious silk saree with traditional peacock motifs in vibrant colors" class="product-image">
+                <div class="product-details">
+                    <h3 class="product-name">Paithani Silk Saree</h3>
+                    <p class="product-price">₹4999</p>
+                    <p class="product-location"><i class="fas fa-map-marker-alt"></i> Made in Pune</p>
+                    <button class="btn add-to-cart" data-name="Paithani Silk Saree" data-price="4999">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28d783ac-da7d-4f8c-84f4-b28d352013aa.png" alt="Intricately woven Patan Patola dupatta with geometric designs" class="product-image">
+                <div class="product-details">
+                    <h3 class="product-name">Patola Dupatta</h3>
+                    <p class="product-price">₹3599</p>
+                    <p class="product-location"><i class="fas fa-map-marker-alt"></i> Made in Gujarat</p>
+                    <button class="btn add-to-cart" data-name="Patola Dupatta" data-price="3599">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b5818a6f-87e9-4e8d-894f-1913fd769e83.png" alt="Elegant white pearl necklace with traditional clasp" class="product-image">
+                <div class="product-details">
+                    <h3 class="product-name">Pearl Necklace</h3>
+                    <p class="product-price">₹2799</p>
+                    <p class="product-location"><i class="fas fa-map-marker-alt"></i> Made in Hyderabad</p>
+                    <button class="btn add-to-cart" data-name="Pearl Necklace" data-price="2799">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="tab-content">
+        <div class="dashboard">
+            <h2 class="section-title">Artisan Dashboard</h2>
+            
+            <div class="form-group">
+                <label for="product-name">Product Name</label>
+                <input type="text" id="product-name" class="form-control" placeholder="Enter your product name">
+            </div>
+            
+            <div class="form-group">
+                <label for="product-price">Product Price (₹)</label>
+                <input type="number" id="product-price" class="form-control" placeholder="Enter price in INR">
+            </div>
+            
+            <button id="generate-btn" class="btn">
+                <i class="fas fa-magic"></i> Generate AI Description
+            </button>
+            
+            <div id="ai-result" class="ai-result"></div>
+        </div>
+    </div>
+
+    <div id="cart" class="tab-content">
+        <div class="cart">
+            <h2 class="section-title">Your Shopping Cart</h2>
+            
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be added here dynamically -->
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            
+            <div class="cart-total" id="cart-total">
+                Total: ₹0
+            </div>
+            
+            <button id="checkout-btn" class="btn" style="width: 100%;">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
